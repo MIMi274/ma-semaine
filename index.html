@@ -63,7 +63,7 @@ button,input{font:inherit;color:inherit}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;border-bottom:1.5px solid var(--line)}
 .opt b{font-size:17px}.opt .small{display:block;color:var(--mut);font-size:14px;font-weight:500}
 .stp{display:flex;align-items:center;gap:10px}.stp .rnd{width:44px;height:44px;font-size:22px}.stp output{min-width:1.4em;text-align:center;font-weight:800;font-size:22px}
-.sw{position:relative;width:56px;height:32px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.sw span{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:var(--ink)}.sw input:checked+span::after{transform:translateX(24px)}.sw input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.sw{position:relative;width:56px;height:32px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.sw span{position:absolute;inset:0;pointer-events:none;border-radius:20px;background:var(--line);transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:var(--ink)}.sw input:checked+span::after{transform:translateX(24px)}.sw input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .go{margin-top:26px;width:100%}
 </style>
 <style>
@@ -226,12 +226,19 @@ button,input{font:inherit;color:inherit}
 .ml .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;grid-column:1/-1;font-size:14px;color:#3d3a33}
 .dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(20,20,20,.25)}
 .chg{min-height:36px;padding:0 14px;border-radius:20px;border:1.5px solid #141414;background:rgba(255,255,255,.35);cursor:pointer;font-weight:600;font-size:14px;color:#141414}
+.wopts{margin:0 0 18px;padding:2px 16px;border-radius:20px;background:var(--card)}
+.wopts .opt:last-child{border-bottom:0}.wopts .opt label{flex:1;cursor:pointer}
+.opt label{cursor:pointer}
 .pdj{margin-top:30px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:15px}
 </style>
 <div id="v-semaine">
  <div class="vh"><h2>ta semaine</h2><p id="wkNote"></p></div>
+ <div class="wopts">
+  <div class="opt"><label for="wRes"><b>Restes le lendemain midi</b><span class="small" id="wResS"></span></label><span class="sw"><input type="checkbox" id="wRes" data-opt="restes"><span></span></span></div>
+  <div class="opt"><label for="wPdj"><b>Petits-déjeuners</b><span class="small" id="wPdjS"></span></label><span class="sw"><input type="checkbox" id="wPdj" data-opt="pdj"><span></span></span></div>
+ </div>
  <div class="stack" id="week"></div>
- <div class="pdj" id="pdjBox" hidden><b>Petits-déjeuners</b> · chaque matin, 50 g de flocons d'avoine avec de l'eau ou du fromage blanc, et une banane. Déjà dans la liste.</div>
+ <div class="pdj" id="pdjBox" hidden><b>Petits-déjeuners</b> · chaque matin, 50 g de flocons d'avoine avec de l'eau ou du fromage blanc, et une banane. Déjà dans la liste. La préparation est dans l'onglet recettes.</div>
 </div>
 
 <style>
@@ -1342,7 +1349,9 @@ function drawWeek(){$('#wkNote').innerHTML=S.restes===false?'14 plats différent
  ${d.map((m,j)=>{const r=RI[m.r];return `<div class="ml"><div class="lab"><span class="mono">${j?'soir':'midi'} · ${r.adapt?'adaptée · ':''}${r.g.includes('x')?'original · ':''}${m.cook?(r.k==='plat'?(S.restes===false?'cuisiné':'cuisiné pour 2'):'express'):'restes d\'hier'}</span>${dots(r)}</div>
  <button class="lk" data-rec="${r.id}">${phImg(r.id,330,'th')}<span>${esc(r.n)}</span></button><span class="pr">${eur(rcost(r.id)*S.persons)}</span>
  <div class="meta"><span>${m.cook?r.t+' min':'à réchauffer ou à emporter'}</span>${m.cook?`<button class="chg" data-swap="${r.id}">changer</button>`:''}</div></div>`}).join('')}</article>`).join('');
- $('#pdjBox').hidden=!S.pdj}
+ $('#pdjBox').hidden=!S.pdj;$('#wRes').checked=S.restes!==false;$('#wPdj').checked=!!S.pdj;
+ $('#wResS').textContent=S.restes===false?'désactivé : 14 plats différents, cuisinés au fil des repas':'activé : tu cuisines pour 2 le soir, le midi c\'est prêt';
+ $('#wPdjS').textContent=S.pdj?'activé : avoine et banane chaque matin, dans la liste':'désactivé : seulement midi et soir'}
 function uses(){const w=S.week,wm=whenMap(w),m={};const add=(id,t)=>{(m[id]=m[id]||[]);if(!m[id].includes(t))m[id].push(t)};
  const lab=rid=>sn(RI[rid])+' ('+wm[rid].join(' + ')+')';
  [...w.plats,...w.exp].forEach(rid=>{RI[rid].ing.forEach(([id])=>{if(id==='oeufs'){add('oeufs6',lab(rid));add('oeufs12',lab(rid))}else add(id,lab(rid))});RI[rid].pl.forEach(id=>add(id,lab(rid)))});
@@ -1368,7 +1377,10 @@ function recCard(id){const r=RI[id],p=S.persons,por=Math.round((r.k==='plat'?2:1
  <div class="rb">${phCredit(id)}${r.note?`<p class="anote">${esc(r.note)}</p>`:''}<div class="rmeta" style="margin-bottom:4px">${ENVIES.filter(e=>r.g.includes(e.id)).map(e=>`<span style="background:color-mix(in srgb,${e.col} 30%,transparent)">${e.n}</span>`).join('')}</div>
  <h4>ingrédients</h4><ul>${scaled(id,S).map(([i,n])=>`<li>${esc(fq(i,n))}</li>`).join('')}<li class="sm">placard : ${r.pl.map(x=>esc(CI[x].c)).join(', ')}</li></ul>
  <h4>préparation</h4><ol>${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></article>`}
-function drawRecs(){$('#recs').innerHTML=[S.week.exp[0],...S.week.plats,S.week.exp[1]].map(recCard).join('')}
+function pdjCard(){const p=S.persons||1;return `<article class="rc"><div class="rh grain" style="background:${grad(['#f2c53c','#f6d0a8'],'#efe9dd')}"><div class="rmeta"><span>chaque matin</span><span>5 min la veille</span><span>${7*p} portions</span><span>${eur((price('avoine',S)*350/500+price('banane',S)*1.05)*p/7)} / portion</span></div><h3>petits-déjeuners de la semaine</h3></div>
+ <div class="rb"><h4>ingrédients pour la semaine</h4><ul><li>${350*p} g de flocons d'avoine</li><li>${7*p} bananes (environ ${(1.05*p).toLocaleString('fr-FR')} kg)</li><li>eau ou lait, et un reste de fromage blanc si tu en as</li></ul>
+ <h4>préparation</h4><ol><li>La veille au soir, mets 50 g de flocons dans un bol ou un bocal${p>1?', un par personne':''} et couvre de 150 ml d'eau ou de lait.</li><li>Ferme et laisse au frigo toute la nuit : les flocons gonflent tout seuls, c'est frais et prêt au réveil.</li><li>Le matin, coupe une banane en rondelles par-dessus. Une pincée de cannelle ou un filet de miel si tu en as.</li><li>Envie de chaud : 3 min à la casserole avec l'eau, puis la banane écrasée dedans.</li></ol></div></article>`}
+function drawRecs(){$('#recs').innerHTML=(S.pdj?pdjCard():'')+[S.week.exp[0],...S.week.plats,S.week.exp[1]].map(recCard).join('')}
 function drawPlacard(){
  $('#basics').innerHTML=CAT.filter(c=>c.t==='pl').map(c=>`<div class="st"><label for="b-${c.id}"><input type="checkbox" id="b-${c.id}" data-bs="${c.id}"${S.missing.includes(c.id)?'':' checked'}><span>${esc(c.n)} <span class="sm">${esc(c.m)}</span></span></label><span class="nw sm">${eur(price(c.id,S))}</span></div>`).join('');
  const ids=CAT.filter(c=>c.t==='pack'&&c.id!=='baguette'&&!c.grp&&c.r!=='fl').map(c=>c.id);
@@ -1438,6 +1450,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='iPdj'){S.pdj=t.checked;save()}
  else if(t.id==='iRes'){S.restes=t.checked;save()}
+ else if(t.dataset.opt==='pdj'){S.pdj=t.checked;S.checked=[];render();toast(S.pdj?'petits-déjeuners ajoutés · '+eur(B.total):'petits-déjeuners retirés · '+eur(B.total))}
+ else if(t.dataset.opt==='restes'){S.restes=t.checked;if(S.week)S.hist=[...(S.hist||[]),...S.week.plats,...S.week.exp].slice(-40);S.week=generate(S,null);S.checked=[];render();toast((S.restes?'avec restes : 6 plats pour 2':'sans restes : 14 plats différents')+' · '+eur(B.total))}
  else if(t.dataset.ck){const s=new Set(S.checked);t.checked?s.add(t.dataset.ck):s.delete(t.dataset.ck);S.checked=[...s];render()}
  else if(t.dataset.st){const v=Math.max(0,parseFloat(t.value)||0);if(v)S.stock[t.dataset.st]=v;else delete S.stock[t.dataset.st];render()}
  else if(t.dataset.bs){const s=new Set(S.missing);t.checked?s.delete(t.dataset.bs):s.add(t.dataset.bs);S.missing=[...s];render()}
