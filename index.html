@@ -47,6 +47,18 @@ button,input{font:inherit;color:inherit}
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.ob{position:relative;padding-bottom:110px}
+.ob .go{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;margin-top:26px;width:100%;min-height:62px;font-size:18px;letter-spacing:.01em;background:linear-gradient(100deg,#e0301e,#f0702a);color:#fff;box-shadow:0 10px 26px rgba(224,48,30,.35),0 2px 0 rgba(0,0,0,.08);border-radius:34px;touch-action:manipulation}
+.ob .go::after{content:"→";font-size:22px;margin-left:4px;transition:transform .2s}
+.ob .go:active{transform:scale(.98)}.ob .go:active::after{transform:translateX(4px)}
+.swh{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut);font-family:"DM Mono",monospace}
+.ob.in-r{animation:inR .28s ease-out}.ob.in-l{animation:inL .28s ease-out}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ob.in-r,.ob.in-l{animation:none}}
+.cloud .eh{font-size:20px;margin:22px 0 2px;text-transform:lowercase}.cloud .es{font-size:14px;color:var(--mut);margin:0 0 4px}
+.cloud .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 -8px;padding:6px 0 10px}
+.always{margin-top:6px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:15px;line-height:1.45}
+.ml .meta .pt{font-family:"DM Mono",monospace;font-size:12.5px;padding:2px 8px;border-radius:12px;background:rgba(255,255,255,.55);margin-left:auto}
 .step{display:flex;gap:6px}.step i{width:22px;height:6px;border-radius:4px;background:var(--line)}.step i.on{background:var(--ink)}
 .back{background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;font-weight:600;color:var(--mut)}
 .ob h1{font-size:clamp(36px,9vw,48px);margin-top:18px}
@@ -94,7 +106,7 @@ button,input{font:inherit;color:inherit}
  <div class="other" id="other" hidden><label for="iCity" style="position:absolute;left:-9999px">Ta ville</label><input id="iCity" placeholder="ta ville, ex. Bordeaux" autocomplete="off"><div class="zseg"><button data-zone="fr">métropole</button><button data-zone="re">La Réunion</button></div></div>
  <div class="stores" id="stores"></div>
  <p class="pnote" id="pnote"></p>
- <button class="pill go" id="toBudget">suivant</button>
+ <button class="pill go" id="toBudget">valider et continuer</button><p class="swh">ou glisse vers la gauche</p>
 </section>
 
 <style>
@@ -117,7 +129,7 @@ button,input{font:inherit;color:inherit}
  <div class="foods" id="foods"></div>
  <form class="addf" id="addf"><label for="iFood" class="sr" style="position:absolute;left:-9999px">Autre aliment</label><input id="iFood" placeholder="autre aliment, ex. aubergine" autocomplete="off"><button class="pill" type="submit">ajouter</button></form>
  <p class="cnt" id="cnt"></p>
- <button class="pill go" id="compose">composer ma semaine</button>
+ <button class="pill go" id="compose">valider et composer ma semaine</button>
 </section>
 
 <section class="ob" id="sc-budget" hidden>
@@ -132,7 +144,7 @@ button,input{font:inherit;color:inherit}
   <label class="opt tog" for="iRes"><span class="ol"><b>Restes le lendemain midi</b><span class="small">le plus économique. Désactivé : 14 plats tous différents, compte plutôt 30 à 40 €</span></span><span class="sw"><input type="checkbox" id="iRes" checked><span></span></span></label>
   <label class="opt tog" for="iPdj"><span class="ol"><b>Petits-déjeuners</b><span class="small">flocons d'avoine et banane, environ 4 € de plus</span></span><span class="sw"><input type="checkbox" id="iPdj"><span></span></span></label>
  </div>
- <button class="pill go" id="toTemps">suivant</button>
+ <button class="pill go" id="toTemps">valider et continuer</button><p class="swh">glisse pour passer d'une page à l'autre</p>
 </section>
 
 <style>
@@ -155,11 +167,11 @@ button,input{font:inherit;color:inherit}
  <circle cx="340" cy="55" r="55" fill="url(#tg3)"/><path d="M340 55V20M340 55 340 88" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg>
  <div id="days"></div>
  <p class="tnote" id="tnote"></p>
- <button class="pill go" id="toEnv">suivant</button>
+ <button class="pill go" id="toEnv">valider et continuer</button><p class="swh">glisse pour passer d'une page à l'autre</p>
 </section>
 
 <style>
-.cloud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:18px -8px 0;padding:6px 0 10px}
+.cloud{margin:6px 0 0}
 .blob{position:relative;aspect-ratio:1;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;padding:0}
 .blob::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--c) 0,var(--c) 22%,color-mix(in srgb,var(--c) 45%,transparent) 48%,transparent 70%);opacity:.35;transform:scale(.82);transition:opacity .25s,transform .25s}
 .blob[aria-pressed=true]::before{opacity:1;transform:scale(1.08)}
@@ -174,10 +186,11 @@ button,input{font:inherit;color:inherit}
 <section class="ob" id="sc-envies" hidden>
  <div class="top"><div class="step"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><button class="back" id="bkE">Retour</button></div>
  <h1>tes envies cette semaine</h1>
- <p class="lead">Touche les bulles qui te font envie. Tu peux en choisir plusieurs, et en changer chaque semaine. <span id="nrec">99</span> recettes du monde entier, jamais la même semaine deux fois de suite.</p>
+ <p class="lead">Choisis ce que tu veux dans l'assiette et l'ambiance de la semaine. Tu peux tout changer chaque semaine. <span id="nrec">99</span> recettes, jamais la même semaine deux fois de suite.</p>
  <div class="cloud" id="cloud"></div>
  <p class="picked" id="picked"></p>
- <button class="pill go" id="toGouts">suivant</button>
+ <p class="always"><b>Toujours compris</b> · des plats complets et riches en protéines (viande, poisson ou œufs + féculent + légumes), et des recettes originales les jours où tu as du temps.</p>
+ <button class="pill go" id="toGouts">valider et continuer</button><p class="swh">glisse pour passer d'une page à l'autre</p>
 </section>
 
 <style>
@@ -1022,6 +1035,177 @@ add('knacks-puree',[['hverts',150]],'Knacks, purée de carottes et haricots vert
 [['grains-riz',25],['carri-poisducap',25],['chili',30],['wraps',25],['soupe-lentilles',15],['dal-coco',20],['gratin-chouchou',25],['poulet-citron',15],['poulet-roti',15],['ratatouille',25],['quiche',20],['minestrone',20],['saucisse-lentilles',15],['pdt-saucisse-four',10],['tortilla-espagnole',25],['galettes-lentilles',30],['mafe',20],['tajine-legumes',20],['moussaka',45]].forEach(([id,a])=>{const r=R(id);if(r&&!r.ta)r.ta=a});
 }
 
+// Viandes et plats complets riches en protéines (style « gymbro » : protéine + féculent + légumes)
+CAT.push(
+ {id:'cuisses',n:'Cuisses de poulet surgelées',m:'Surgelé',f:'1 kg',p:4.95,t:'pack',s:1000,r:'su',c:'cuisses de poulet',est:1},
+ {id:'hache',n:'Steaks hachés 5 % MG × 10',m:'Surgelé',f:'1 kg',p:8.95,t:'pack',s:1000,r:'su',c:'steak haché 5 %',est:1},
+ {id:'dinde',n:'Escalopes de dinde',m:'Marque magasin',f:'≈ 500 g',p:6.90,t:'pack',s:500,r:'fr',c:'escalopes de dinde',est:1},
+ {id:'porc',n:'Échine de porc en tranches',m:'Marque magasin',f:'≈ 600 g',p:5.90,t:'pack',s:600,r:'fr',c:'échine de porc',est:1},
+ {id:'patatedouce',n:'Patate douce vrac',m:'Vrac',f:'au kg',p:2.49,t:'vrac',r:'fl',c:'patate douce',u:300,est:1},
+ {id:'poischiches',n:'Pois chiches en boîte',m:'Marque magasin',f:'400 g (265 g égouttés)',p:1.25,t:'pack',s:400,r:'ep',c:'pois chiches',est:1});
+
+// Envies : viande à côté du poisson, « original » toujours présent (plus une envie à cocher)
+{const ix=ENVIES.findIndex(e=>e.id==='x');if(ix>=0)ENVIES.splice(ix,1);
+ const ip=ENVIES.findIndex(e=>e.id==='p');ENVIES.splice(ip,0,{id:'m',n:'viande',col:'#c2543a'});
+ ENVIES.forEach(e=>{e.grp=['m','p','v'].includes(e.id)?'prot':'style'});
+ const SH={s:'sain',r:'réconfortant',c:'plats chauds',f:'frais, salades',q:'vite fait',v:'végé',p:'poisson',e:'épicé',k:'créole',m:'viande'};ENVIES.forEach(e=>{if(SH[e.id])e.n=SH[e.id]})}
+
+{const P=(id,n,g,t,ta,ing,pl,st)=>REC.push({id,n,k:'plat',g,t,ta,ing,pl,st}),E=(id,n,g,t,ing,pl,st)=>REC.push({id,n,k:'express',g,t,ing,pl,st});
+P('gb-poulet-riz-brocolis','Bowl poulet, riz et brocolis, sauce soja-ail','scq',25,0,[['filetpoulet',300],['riz',160],['brocolis',400],['oignonvert',1]],['soja','ail','huile','sel'],[
+'Lance le riz : 1 volume de riz pour 2 volumes d\'eau salée, 12 min à couvert.',
+'Coupe le poulet en lanières et fais-le dorer 6 à 7 min à la poêle avec un filet d\'huile.',
+'Ajoute les brocolis encore surgelés et 2 gousses d\'ail hachées, couvre et laisse 5 min.',
+'Verse 3 c. à s. de sauce soja et un fond d\'eau, mélange 1 min pour enrober.',
+'Sers sur le riz avec la cive émincée. Une boîte pour le lendemain midi, c\'est le classique de la salle.']);
+P('gb-cuisses-patate','Cuisses de poulet rôties, patate douce et haricots verts','scr',50,15,[['cuisses',700],['patatedouce',600],['hverts',400]],['huile','paprika','herbes','ail','sel'],[
+'Préchauffe le four à 200 °C. Frotte les cuisses avec huile, paprika, herbes, ail et sel.',
+'Coupe la patate douce en gros cubes, mets-la autour du poulet avec un filet d\'huile.',
+'Enfourne 40 à 45 min, en retournant à mi-cuisson : la peau doit être bien dorée.',
+'Pendant ce temps, cuis les haricots verts 8 min à l\'eau bouillante salée.',
+'Une cuisse, des patates, des légumes : assiette complète, et la même demain midi.']);
+P('gb-chili','Chili con carne maigre, haricots rouges et riz','rce',40,20,[['hache',300],['hrougesbt',400],['tomatespel',476],['oignon',120],['poivron',150],['riz',160]],['cumin','paprika','ail','huile','sel'],[
+'Émince l\'oignon et le poivron, fais-les revenir 5 min dans un filet d\'huile.',
+'Ajoute la viande hachée, émiette-la et fais-la dorer 5 min.',
+'Ajoute l\'ail, 1 c. à c. de cumin et de paprika, les tomates pelées écrasées et les haricots rincés.',
+'Laisse mijoter 20 min à petit feu en remuant de temps en temps.',
+'Sers avec le riz cuit pendant ce temps. Encore meilleur réchauffé le lendemain.']);
+P('gb-steak-patate','Steak haché, purée de patate douce et brocolis','scq',25,0,[['hache',300],['patatedouce',600],['brocolis',400]],['herbes','huile','sel'],[
+'Épluche et coupe la patate douce, cuis-la 15 min à l\'eau salée avec les brocolis dans le même faitout (brocolis ajoutés 6 min avant la fin).',
+'Égoutte, mets les brocolis de côté et écrase la patate douce avec un filet d\'huile, sel et herbes.',
+'Cuis les steaks 3 min par face dans une poêle bien chaude.',
+'Assiette : steak, purée orange, brocolis. Simple, complet, rassasiant.']);
+P('gb-dinde-curry','Curry de dinde léger au lait de coco, épinards et riz','ce',35,0,[['dinde',350],['laitcoco',200],['epinards',300],['oignon',120],['riz',160]],['curcuma','massale','ail','huile','sel'],[
+'Coupe la dinde en dés. Fais revenir l\'oignon émincé dans un filet d\'huile.',
+'Ajoute la dinde, l\'ail, 1 c. à c. de curcuma et de massalé, fais dorer 5 min.',
+'Verse le lait de coco et les épinards, laisse mijoter 12 min.',
+'Rectifie le sel et sers avec le riz.']);
+P('gb-dinde-penne','Penne à la dinde, courgettes et sauce tomate','rcq',30,0,[['dinde',300],['penne',200],['chairtomate',400],['courgette',250],['oignon',60]],['herbes','ail','huile','sel'],[
+'Fais cuire les penne dans une grande casserole d\'eau salée.',
+'Pendant ce temps, fais dorer la dinde en dés 5 min, puis ajoute l\'oignon et la courgette en rondelles.',
+'Verse la chair de tomate, l\'ail et les herbes, laisse 10 min à feu doux.',
+'Mélange avec les pâtes égouttées. Une bonne gamelle pour demain.']);
+P('gb-porc-ananas','Porc sauté à l\'ananas, poivron et riz','cr',30,0,[['porc',400],['ananas',1],['poivron',150],['oignon',120],['riz',160]],['soja','ail','huile','sel'],[
+'Coupe le porc en lanières en retirant le gras, l\'ananas en cubes, le poivron et l\'oignon en morceaux.',
+'Fais sauter le porc 6 min à feu vif dans un filet d\'huile, réserve.',
+'Dans la même poêle, fais revenir poivron et oignon 4 min, ajoute l\'ananas et l\'ail.',
+'Remets le porc, ajoute 3 c. à s. de sauce soja, mélange 2 min. Sers avec le riz.']);
+P('gb-cari-poulet','Cari poulet, riz et haricots rouges','kcr',60,20,[['cuisses',700],['tomate',300],['oignon',120],['hrougesbt',400],['riz',160]],['curcuma','ail','huile','sel'],[
+'Fais dorer les cuisses coupées en deux dans un filet d\'huile, 10 min.',
+'Ajoute l\'oignon émincé, l\'ail écrasé et 1 c. à c. de curcuma, fais revenir 3 min.',
+'Ajoute les tomates en dés, un fond d\'eau, couvre et laisse mijoter 35 min.',
+'Réchauffe les haricots rouges avec un peu d\'oignon et de sel, cuis le riz.',
+'Riz, grains, cari : l\'assiette complète réunionnaise.']);
+P('gb-wraps-poulet','Wraps de poulet, crudités et sauce fromage blanc','fq',20,0,[['filetpoulet',300],['tortillas',4],['tomate',150],['jeunespousses',125],['fromageblanc',150],['carotte',120]],['paprika','herbes','huile','sel'],[
+'Coupe le poulet en lanières, saupoudre de paprika et fais-le dorer 6 min.',
+'Mélange le fromage blanc avec les herbes, une pincée de sel : c\'est la sauce.',
+'Râpe la carotte, coupe la tomate.',
+'Garnis chaque tortilla : sauce, salade, crudités, poulet. Roule serré.',
+'Garde la moitié des ingrédients séparés au frigo et monte les wraps du lendemain au dernier moment.']);
+P('gb-omelette-patate','Grosse omelette aux épinards, patate douce rôtie','svc',30,10,[['oeufs',6],['epinards',300],['patatedouce',500],['emmental',60]],['huile','herbes','sel'],[
+'Coupe la patate douce en cubes et fais-la rôtir 20 min au four à 200 °C avec un filet d\'huile.',
+'Fais fondre les épinards 5 min à la poêle, presse-les pour enlever l\'eau.',
+'Bats les œufs avec le sel et les herbes, verse sur les épinards, ajoute l\'emmental râpé.',
+'Cuis à feu doux couvert 8 min. Partage en deux : une part ce soir, une demain.']);
+P('gb-thon-poischiches','Salade complète thon, pois chiches, œufs et tomates','sfpq',20,0,[['thon',224],['poischiches',400],['tomate',300],['oeufs',2],['oignonvert',1],['citron',120]],['huile','cumin','sel'],[
+'Fais cuire les œufs 10 min, refroidis-les.',
+'Rince les pois chiches, coupe les tomates, émince la cive.',
+'Mélange avec le thon émietté, le jus de citron, 2 c. à s. d\'huile, une pincée de cumin et de sel.',
+'Ajoute les œufs en quartiers. Ça se garde très bien au frais pour le lendemain.']);
+P('gb-bolo-legumes','Spaghetti bolognaise maigre aux légumes cachés','rc',35,0,[['hache',300],['spaghetti',200],['tomatespel',476],['carotte',120],['courgette',250],['oignon',120]],['herbes','ail','huile','sel'],[
+'Râpe la carotte et la courgette, émince l\'oignon.',
+'Fais dorer la viande hachée, ajoute l\'oignon et les légumes râpés, 5 min.',
+'Ajoute les tomates pelées écrasées, l\'ail et les herbes, laisse mijoter 15 min.',
+'Cuis les spaghetti, mélange avec la sauce. Les légumes fondent dedans, on ne les voit pas.']);
+P('gb-fajitas','Poulet façon fajitas, poivrons, haricots et riz','ce',30,0,[['filetpoulet',300],['poivron',300],['oignon',120],['hrougesbt',400],['riz',160]],['cumin','paprika','ail','huile','sel'],[
+'Cuis le riz.',
+'Coupe poulet, poivrons et oignon en lanières.',
+'Fais sauter le poulet 5 min à feu vif avec cumin et paprika, puis les légumes 5 min.',
+'Ajoute les haricots rincés et l\'ail, réchauffe 3 min. Sers sur le riz.']);
+P('gb-boulettes','Boulettes de bœuf maison, sauce tomate et semoule','rc',40,15,[['hache',300],['oeufs',1],['couscous',160],['chairtomate',400],['courgette',250],['oignon',60]],['cumin','herbes','ail','huile','sel'],[
+'Mélange la viande hachée avec l\'œuf, l\'oignon haché fin, le cumin, le sel. Forme une quinzaine de boulettes.',
+'Fais-les dorer de tous les côtés dans un filet d\'huile.',
+'Ajoute la courgette en dés, la chair de tomate et l\'ail, couvre et laisse 15 min.',
+'Prépare la semoule (même volume d\'eau bouillante salée, 5 min couvert). Sers ensemble.']);
+P('gb-porc-chou','Échine de porc grillée, patate douce et salade de chou','fc',40,15,[['porc',400],['patatedouce',500],['chou',1],['carotte',120]],['moutarde','huile','paprika','sel'],[
+'Fais rôtir la patate douce en cubes 25 min au four à 200 °C.',
+'Émince finement le chou, râpe la carotte, assaisonne avec moutarde, huile et sel.',
+'Saupoudre le porc de paprika et grille-le 4 min par face à la poêle.',
+'Assiette : porc, patate douce, salade croquante.']);
+P('gb-ailes-wok','Ailes de poulet laquées, riz et légumes sautés','rc',45,15,[['ailes',800],['riz',160],['chopsuey',400]],['soja','ail','huile','sel'],[
+'Mélange les ailes avec 3 c. à s. de sauce soja, l\'ail et un filet d\'huile.',
+'Fais-les cuire 35 min au four à 210 °C en les retournant une fois.',
+'Cuis le riz. Fais sauter les légumes chop suey 6 min à la poêle avec un peu de soja.',
+'Sers les ailes laquées sur le riz et les légumes.']);
+P('gb-poulet-lentilles','Poulet mijoté aux lentilles, tomates et épinards','sc',40,0,[['filetpoulet',300],['lentilles',150],['tomatespel',476],['epinards',300],['oignon',120]],['cumin','ail','huile','sel'],[
+'Fais revenir l\'oignon et le poulet en morceaux 5 min.',
+'Ajoute les lentilles rincées, les tomates pelées, l\'ail, le cumin et 50 cl d\'eau.',
+'Laisse mijoter 25 min, ajoute les épinards les 5 dernières minutes.',
+'Sale en fin de cuisson. Plat très protéiné et très rassasiant.']);
+P('gb-couscous-dinde','Couscous express de dinde, pois chiches et légumes','rc',30,0,[['dinde',300],['couscous',160],['poischiches',400],['legcous',400]],['cumin','paprika','ail','huile','sel'],[
+'Fais dorer la dinde en dés avec cumin et paprika.',
+'Ajoute les légumes à couscous, les pois chiches rincés, l\'ail et 30 cl d\'eau, laisse 15 min.',
+'Prépare la semoule avec le même volume d\'eau bouillante salée.',
+'Sers la semoule arrosée de bouillon, avec la dinde et les légumes.']);
+P('gb-bowl-oeufs','Bowl œufs, haricots rouges, riz et avocat','svfq',25,0,[['oeufs',4],['hrougesbt',400],['riz',160],['avocat',1],['tomate',150]],['cumin','huile','sel'],[
+'Cuis le riz. Fais cuire les œufs 7 min pour un jaune mollet.',
+'Réchauffe les haricots rouges avec une pincée de cumin et de sel.',
+'Coupe l\'avocat et la tomate.',
+'Compose les bols : riz, haricots, œufs coupés en deux, avocat, tomate.']);
+P('gb-cuisses-coco','Cuisses de poulet coco-curry, haricots verts et riz','cek',50,15,[['cuisses',700],['laitcoco',200],['hverts',400],['riz',160],['oignon',60]],['curcuma','massale','ail','huile','sel'],[
+'Fais dorer les cuisses 10 min dans un filet d\'huile.',
+'Ajoute l\'oignon, l\'ail, 1 c. à c. de curcuma et de massalé, puis le lait de coco.',
+'Couvre et laisse mijoter 30 min, ajoute les haricots verts les 10 dernières minutes.',
+'Sers avec le riz.']);
+P('gb-parmentier','Hachis parmentier de bœuf à la patate douce','rcx',55,25,[['hache',300],['patatedouce',700],['carotte',240],['oignon',120],['emmental',60]],['herbes','ail','huile','sel'],[
+'Cuis la patate douce en morceaux 15 min à l\'eau salée, écrase-la en purée.',
+'Fais dorer la viande avec l\'oignon, la carotte râpée, l\'ail et les herbes, 10 min.',
+'Dans un plat : la viande, puis la purée, puis l\'emmental râpé.',
+'Gratine 20 min à 200 °C. Coupe en deux parts.']);
+P('gb-porc-caramel','Porc au caramel léger, riz et brocolis','cx',35,0,[['porc',400],['riz',160],['brocolis',400],['oignon',120]],['soja','ail','huile','sel'],[
+'Fais fondre 2 c. à s. de sucre (ou de miel) dans une poêle jusqu\'à caramel blond.',
+'Ajoute le porc en morceaux et l\'oignon, fais dorer 5 min en remuant.',
+'Verse 3 c. à s. de soja, l\'ail et un fond d\'eau, laisse réduire 15 min.',
+'Sers avec le riz et les brocolis cuits à la vapeur ou à l\'eau.']);
+P('gb-salade-poulet','Salade complète poulet, pommes de terre, œufs et haricots verts','fs',30,0,[['filetpoulet',300],['pdt',400],['oeufs',2],['hverts',300]],['moutarde','huile','sel'],[
+'Cuis les pommes de terre 20 min, les haricots verts 8 min et les œufs 10 min.',
+'Fais dorer le poulet en lanières 6 min.',
+'Prépare une vinaigrette moutarde, huile, sel.',
+'Mélange tout, tiède ou froid. Parfait en boîte pour le lendemain.']);
+P('gb-poke-thon','Poke bowl thon, riz, carotte et avocat','fpq',20,0,[['thon',224],['riz',160],['avocat',1],['carotte',120],['jeunespousses',60]],['soja','huile','sel'],[
+'Cuis le riz et laisse-le tiédir.',
+'Râpe la carotte, coupe l\'avocat.',
+'Assaisonne le thon avec un peu de sauce soja.',
+'Compose les bols : riz, salade, carotte, avocat, thon. Un filet de soja par-dessus.']);
+E('gbx-omelette-jambon','Omelette 3 œufs au jambon de dinde, pain complet et tomate','sq',10,[['oeufs',3],['jambon',2],['paincomplet',2],['tomate',150]],['huile','sel'],[
+'Bats les œufs avec une pincée de sel, ajoute le jambon coupé en lamelles.',
+'Cuis l\'omelette 3 à 4 min dans un filet d\'huile.',
+'Sers avec le pain complet grillé et la tomate en tranches.']);
+E('gbx-wrap-thon','Wrap thon, fromage blanc et crudités','fpq',10,[['thon',112],['tortillas',2],['fromageblanc',80],['carotte',120],['jeunespousses',40]],['herbes','sel'],[
+'Mélange le thon avec le fromage blanc, les herbes et le sel.',
+'Râpe la carotte.',
+'Garnis les tortillas de salade, carotte et thon, roule serré.']);
+E('gbx-steak-oeuf','Steak haché, œuf au plat et haricots verts','cq',15,[['hache',100],['oeufs',1],['hverts',200],['paincomplet',1]],['huile','sel'],[
+'Cuis les haricots verts 8 min à l\'eau bouillante salée.',
+'Cuis le steak 3 min par face, puis l\'œuf au plat dans la même poêle.',
+'Sers avec les haricots et une tranche de pain complet.']);
+E('gbx-salade-poulet','Salade poulet, pois chiches et tomates cerises','fsq',15,[['filetpoulet',150],['poischiches',200],['jeunespousses',60],['tomcerise',125]],['huile','moutarde','sel'],[
+'Fais dorer le poulet en lanières 6 min.',
+'Rince les pois chiches, coupe les tomates cerises.',
+'Mélange avec la salade et une vinaigrette moutarde.']);
+}
+
+// Protéines par portion (pour le score et l'affichage)
+const PR100={carotte:1,oignon:1,pdt:2,courgette:1.5,tomate:1,chouchou:.8,banane:1,citron:0,poivron:1,aubergine:1,tomcerise:1,orange:1,pomme:0,jeunespousses:2,
+ riz:7,lentilles:24,grains:22,poisducap:21,coquillettes:12,linguine:12,couscous:12,nouilles:10,tomatespel:1,thon:25,maquereaux:15,laitcoco:1.5,farine:10,avoine:13,
+ emmental:28,chipo:15,ailes:13,epinards:3,hverts:2,ppois:5,potage:1.5,champignons:3,fromageblanc:7.5,surimi:7,spaghetti:12,penne:12,chairtomate:1,flageolets:4,
+ hrougesbt:5,lentillesbt:6,legcous:2,maqnat:20,olives:1,cacahuetes:25,raisins:3,creme:2.5,brie:20,chevre:20,filetpoulet:23,lardons:18,saucisse:14,morue:30,brandade:8,
+ brocolis:3,choufleur:2,julienne:1,chopsuey:1.5,macedoine:3,rissolees:2.5,oignonsfrits:6,cuisses:14,hache:21,dinde:24,porc:19,patatedouce:1.6,poischiches:4.5};
+const PRU={oeufs:7,avocat:3,ananas:2,chou:5,persil:0,oignonvert:0,colin:3.5,baguette:10,tortillas:3,concentre:2,yaourt:5,jambon:6,knacks:4.5,brisee:15,feuilletee:14,pizza:20,paincomplet:3.5,levureb:0,levurec:0};
+function protPortion(r){let g=0;r.ing.forEach(([id,q])=>{g+=PRU[id]!=null?q*PRU[id]:q*(PR100[id]||0)/100});return g/(r.k==='plat'?2:1)}
+const MEATIDS=new Set(['ailes','filetpoulet','jambon','lardons','saucisse','knacks','chipo','cuisses','hache','dinde','porc']);
+function tagMeat(list){list.forEach(r=>{const m=r.ing.some(([i])=>MEATIDS.has(i));r.g=r.g.replace(/m/g,'')+(m?'m':'')})}
+tagMeat(REC);
+
 const CI=Object.fromEntries(CAT.map(c=>[c.id,c]));
 let RI=Object.fromEntries(REC.map(r=>[r.id,r]));
 const FRESH=id=>{if(id==='oeufs')return false;const c=CI[id];return !c||c.t==='vrac'||id==='baguette'||c.r==='fl'||id==='paincomplet'};
@@ -1049,7 +1233,7 @@ function basket(w,S){const stock=S.stock||{};const q=needs(w,S);const lines=[],l
  placard.filter(p=>!p.have).forEach(p=>lines.push({id:p.id,buy:1,cost:price(p.id,S),pl:1}));
  const total=lines.reduce((s,l)=>s+l.cost,0);return {lines,left,used,placard,total,eaten}}
 const DISLIKES=[
-{id:'poulet',n:'poulet',ids:['ailes','filetpoulet']},{id:'poisson',n:'tout poisson',ids:['thon','maquereaux','maqnat','surimi','colin','morue','brandade']},
+{id:'poulet',n:'poulet',ids:['ailes','filetpoulet','cuisses']},{id:'boeuf',n:'bœuf haché',ids:['hache']},{id:'porc',n:'porc',ids:['porc']},{id:'dinde',n:'dinde',ids:['dinde']},{id:'poisson',n:'tout poisson',ids:['thon','maquereaux','maqnat','surimi','colin','morue','brandade']},
 {id:'thon',n:'thon',ids:['thon']},{id:'maquereau',n:'maquereau',ids:['maquereaux','maqnat']},{id:'surimi',n:'surimi',ids:['surimi']},{id:'morue',n:'morue',ids:['morue','brandade']},
 {id:'charcut',n:'jambon, lardons, saucisses',ids:['jambon','lardons','saucisse','knacks','chipo']},{id:'oeufs',n:'œufs',ids:['oeufs']},
 {id:'fromage',n:'fromage',ids:['emmental','brie','chevre']},{id:'chevre',n:'chèvre',ids:['chevre']},{id:'laitiers',n:'yaourt, crème, fromage blanc',ids:['fromageblanc','yaourt','creme']},
@@ -1064,10 +1248,11 @@ function matchFood(word){const w=norm(word).replace(/s$/,'');if(w.length<3)retur
 function prepBan(S){const ids=new Set(),tags=new Set();(S.dislikes||[]).forEach(d=>{const D=DISLIKES.find(x=>x.id===d);if(!D)return;(D.ids||[]).forEach(i=>ids.add(i));if(D.tag)tags.add(D.tag)});
  (S.dislikeTxt||[]).forEach(t=>matchFood(t).forEach(i=>ids.add(i)));S._ban={ids,tags};return S._ban}
 function isBanned(rid,S){const b=S._ban||prepBan(S);const r=RI[rid];return [...b.tags].some(t=>r.g.includes(t))||r.ing.some(([i])=>b.ids.has(i)||(i==='oeufs'&&b.ids.has('oeufs6')))}
-function fit(r,env){if(!env||!env.length)return 1;if(env.includes('v')&&!r.g.includes('v'))return -1;let m=0;env.forEach(t=>{if(r.g.includes(t))m++});
- return m?0.6+0.4*m/env.length:0}
+function fit(r,env){if(!env||!env.length)return 1;const pr=env.filter(t=>'mpv'.includes(t)),st=env.filter(t=>!'mpv'.includes(t));
+ let f=1;if(pr.length){const ok=pr.some(t=>r.g.includes(t));if(!ok){if(pr.length===1&&pr[0]==='v')return -1;f=0.15}}
+ if(st.length){let m=0;st.forEach(t=>{if(r.g.includes(t))m++});f*=m?0.6+0.4*m/st.length:0.25}return f}
 // familles pour éviter la répétition dans la semaine
-const FAM={lentilles:'lentilles',lentillesbt:'lentilles',grains:'haricots',hrougesbt:'haricots',flageolets:'haricots',poisducap:'poisducap',ailes:'poulet',filetpoulet:'poulet',thon:'thon',maquereaux:'maquereau',maqnat:'maquereau',surimi:'surimi',colin:'colin',morue:'morue',brandade:'morue',saucisse:'saucisse',knacks:'saucisse',chipo:'saucisse',lardons:'lardons',jambon:'jambon',chevre:'fromage',brie:'fromage',
+const FAM={lentilles:'lentilles',lentillesbt:'lentilles',grains:'haricots',hrougesbt:'haricots',flageolets:'haricots',poisducap:'poisducap',ailes:'poulet',filetpoulet:'poulet',cuisses:'poulet',hache:'boeuf',dinde:'dinde',porc:'porc',poischiches:'poischiches',thon:'thon',maquereaux:'maquereau',maqnat:'maquereau',surimi:'surimi',colin:'colin',morue:'morue',brandade:'morue',saucisse:'saucisse',knacks:'saucisse',chipo:'saucisse',lardons:'lardons',jambon:'jambon',chevre:'fromage',brie:'fromage',
  coquillettes:'pates',linguine:'pates',spaghetti:'pates',penne:'pates',nouilles:'nouilles',couscous:'semoule',tortillas:'tortillas',brisee:'pate',feuilletee:'pate',pizza:'pate',laitcoco:'coco',choufleur:'choufleur',chou:'chou',epinards:'epinards',brocolis:'brocolis'};
 const LIM={pates:2,riz:3};
 function famOf(rid){const s=new Set();RI[rid].ing.forEach(([id,n])=>{if(FAM[id])s.add(FAM[id]);if(id==='riz')s.add('riz');if(id==='oeufs'&&n>=3)s.add('oeufs')});return [...s]}
@@ -1078,6 +1263,8 @@ function timePen(w,S){const T=S.temps||[];let s=0;cookDays(w).forEach(([rid,d])=
 function score(w,S,pv,pw){pw=pw||new Set();const b=basket(w,S);const env=S.envies||[];const ids=[...w.plats,...w.exp];
  let s=b.total+Math.max(0,b.total-S.budget)*4+timePen(w,S);
  const fr=typeof zoneOf==='function'&&zoneOf(S)==='fr';ids.forEach(id=>{if(isBanned(id,S))s+=100;if(fr&&RI[id].ing.some(([i])=>RARE_FR.has(i)))s+=6;const f=fit(RI[id],env);s+=f<0?50:(1-f)*3.5;if(pw.has(id))s+=(S._eco?5:40);else if(pv.has(id))s+=(S._eco?1:3)});
+ const prS=env.filter(t=>'mpv'.includes(t));ids.forEach(id=>{const r=RI[id],p=protPortion(r),tg=r.k==='plat'?30:22;if(p<tg)s+=(tg-p)*(S._eco?0.15:0.35);if(prS.length&&!prS.some(t=>r.g.includes(t)))s+=r.k==='plat'?7:3});
+ const vegOnly=env.length&&env.every(t=>t!=='m')&&(env.includes('v')||env.includes('p'));if(!vegOnly){const nm=w.plats.filter(id=>RI[id].g.includes('m')).length,want=Math.ceil(w.plats.length/2);if(nm<want)s+=(want-nm)*(S._eco?4:env.includes('m')?20:14)}
  const cnt={};ids.forEach(id=>famOf(id).forEach(f=>cnt[f]=(cnt[f]||0)+1));
  for(const [f,c] of Object.entries(cnt)){const lim=LIM[f]||(S.restes===false?2:1);if(c>lim)s+=(c-lim)*(S._eco?3:40)}
  return {s,t:b.total}}
@@ -1190,7 +1377,7 @@ const STI=Object.fromEntries(STORES.map(s=>[s.id,s]));
 // Écart Réunion → métropole sur les produits emballés : entre +13 % (panier OPMR 2025) et +37 % (alimentation, INSEE 2022) ; on retient 25 %.
 const RE_TO_FR=1/1.25;
 // Fruits et légumes en métropole : estimations de prix courants (€/kg ou pièce), à corriger en rayon
-const FR_FL={carotte:1.49,oignon:1.79,pdt:1.69,courgette:2.49,tomate:2.79,chouchou:4.5,banane:1.89,citron:3.49,persil:0.99,poivron:3.99,aubergine:2.99,tomcerise:1.79,ananas:2.29,avocat:0.99,orange:2.29,pomme:2.29,chou:1.99,oignonvert:1.19,jeunespousses:1.49};
+const FR_FL={carotte:1.49,oignon:1.79,pdt:1.69,courgette:2.49,tomate:2.79,chouchou:4.5,banane:1.89,citron:3.49,persil:0.99,poivron:3.99,aubergine:2.99,tomcerise:1.79,ananas:2.29,avocat:0.99,orange:2.29,pomme:2.29,chou:1.99,oignonvert:1.19,jeunespousses:1.49,patatedouce:2.99};
 const RARE_FR=new Set(['chouchou','poisducap']);
 const NATIONAL=new Set(['Panzani','Yoplait','Maggi','Paysan Breton','Kühne','Ducros','Soignon','Lilly','Yin Kee','La Baleine']);
 const LOCAL_RE=new Set(['Mode Créole','En Mode Créole','Royal Bourbon','Maison Rama','Le Meunier de Bourbon','Créolay','PDN','Kokot','Table Blanche','Val d\'Henri','Moulin d\'Or','Marque magasin','Marque distributeur','Rayon frais','Rayon produits du monde','Boulangerie du magasin','Surgelé','Eco+ surgelé','Notre Jardin surgelé','Eco+ ou 1er prix']);
@@ -1222,7 +1409,7 @@ function realShare(S){const ids=CAT.map(c=>c.id);return ids.filter(i=>isReal(i,S
 
 // ---- Recettes adaptées : remplace un aliment que tu n'aimes pas ----
 const BASE=REC.slice();
-const SUBS={maquereaux:[['thon',0.66],['surimi',1]],maqnat:[['thon',1.15],['maquereaux',1],['surimi',1.3]],thon:[['maqnat',0.87],['maquereaux',1],['surimi',1.1]],surimi:[['thon',0.45],['maqnat',0.4]],colin:[['filetpoulet',30]],morue:[['saucisse',1.1],['thon',0.37]],
+const SUBS={cuisses:[['ailes',1],['porc',0.6],['hrougesbt',0.8]],hache:[['dinde',1],['filetpoulet',1],['hrougesbt',1.3]],dinde:[['filetpoulet',1],['porc',1],['poischiches',1.3]],porc:[['dinde',1],['filetpoulet',1],['poischiches',1.3]],poischiches:[['hrougesbt',1],['lentillesbt',0.66]],patatedouce:[['pdt',1]],maquereaux:[['thon',0.66],['surimi',1]],maqnat:[['thon',1.15],['maquereaux',1],['surimi',1.3]],thon:[['maqnat',0.87],['maquereaux',1],['surimi',1.1]],surimi:[['thon',0.45],['maqnat',0.4]],colin:[['filetpoulet',30]],morue:[['saucisse',1.1],['thon',0.37]],
  ailes:[['filetpoulet',0.6],['saucisse',0.66],['hrougesbt',0.8]],filetpoulet:[['saucisse',1],['hrougesbt',2.6],['oeufs',1/50]],jambon:[['lardons',30],['filetpoulet',30]],lardons:[['jambon',1/30],['champignons',1.5]],saucisse:[['knacks',1/50],['filetpoulet',0.9],['hrougesbt',1.2]],knacks:[['saucisse',55],['oeufs',1]],chipo:[['saucisse',1]],
  emmental:[['brie',0.8],['chevre',0.8]],brie:[['emmental',0.8],['chevre',1]],chevre:[['brie',1],['emmental',0.8]],fromageblanc:[['yaourt',1/125],['creme',0.8]],yaourt:[['fromageblanc',125]],creme:[['fromageblanc',1],['laitcoco',1]],
  lentilles:[['hrougesbt',2.6],['flageolets',3.5],['poisducap',1]],lentillesbt:[['hrougesbt',1.5],['flageolets',2]],grains:[['hrougesbt',2.6],['lentilles',1],['poisducap',1]],hrougesbt:[['flageolets',1.3],['lentillesbt',0.66]],flageolets:[['hrougesbt',0.75],['lentillesbt',0.5]],poisducap:[['hrougesbt',2.6],['lentilles',1],['grains',1]],
@@ -1230,19 +1417,19 @@ const SUBS={maquereaux:[['thon',0.66],['surimi',1]],maqnat:[['thon',1.15],['maqu
  avocat:[['tomate',150]],ananas:[['pomme',180],['orange',200]],laitcoco:[['creme',0.5]],couscous:[['riz',1]],ppois:[['hverts',1]],macedoine:[['hverts',1]],persil:[['oignonvert',1]],oignonvert:[['persil',1]],
  tomate:[['tomcerise',1]],tomcerise:[['tomate',1]],tomatespel:[['chairtomate',0.84]],chairtomate:[['tomatespel',1.19]],hverts:[['brocolis',1],['courgette',1]],nouilles:[['spaghetti',1]],
  olives:[[null]],raisins:[[null]],cacahuetes:[[null]],oignon:[[null]]};
-const WORDS={maquereaux:['maquereaux moutarde','maquereaux','maquereau'],maqnat:['maquereaux','maquereau'],thon:['thon'],surimi:['surimi'],colin:['bâtonnets de colin','colin pané','bâtonnets','colin'],morue:['miettes de morue','morue'],
+const WORDS={cuisses:['cuisses de poulet','cuisses','cuisse'],hache:['steaks hachés','steak haché','viande hachée','steaks','steak','bœuf'],dinde:['escalopes de dinde','dinde'],porc:['échine de porc','porc'],poischiches:['pois chiches'],patatedouce:['patate douce','patates douces'],maquereaux:['maquereaux moutarde','maquereaux','maquereau'],maqnat:['maquereaux','maquereau'],thon:['thon'],surimi:['surimi'],colin:['bâtonnets de colin','colin pané','bâtonnets','colin'],morue:['miettes de morue','morue'],
  ailes:['ailes de poulet','ailes'],filetpoulet:['filets de poulet','poulet'],jambon:['jambon'],lardons:['lardons'],saucisse:['saucisse de volaille fumée','saucisse fumée','saucisse'],knacks:['knacks'],chipo:['chipolatas'],
  emmental:['emmental'],brie:['brie'],chevre:['chèvre'],fromageblanc:['fromage blanc'],yaourt:['yaourts','yaourt'],creme:['crème'],lentilles:['lentilles'],lentillesbt:['lentilles'],grains:['haricots rouges','grains'],hrougesbt:['haricots rouges','haricots'],flageolets:['flageolets'],poisducap:['pois du Cap'],
  champignons:['champignons'],epinards:['épinards'],chou:['chou'],choufleur:['chou-fleur'],brocolis:['brocolis'],aubergine:['aubergine'],courgette:['courgettes','courgette'],poivron:['poivrons','poivron'],chouchou:['chouchous','chouchou'],
  avocat:['avocat'],ananas:['ananas'],laitcoco:['lait de coco'],couscous:['semoule'],ppois:['petits pois'],macedoine:['macédoine'],persil:['persil'],oignonvert:['cive'],tomate:['tomates','tomate'],tomcerise:['tomates cerises'],tomatespel:['tomates pelées'],chairtomate:['chair de tomate'],hverts:['haricots verts'],
  olives:['olives'],raisins:['raisins secs'],cacahuetes:['cacahuètes'],nouilles:['nouilles'],oignon:['oignon']};
-const SW={thon:'thon',surimi:'surimi',maqnat:'maquereaux',maquereaux:'maquereaux',filetpoulet:'poulet',saucisse:'saucisse fumée',knacks:'knacks',lardons:'lardons',jambon:'jambon',hrougesbt:'haricots rouges',lentilles:'lentilles',lentillesbt:'lentilles',poisducap:'pois du Cap',grains:'haricots rouges',flageolets:'flageolets',
+const SW={cuisses:'cuisses de poulet',ailes:'ailes de poulet',hache:'bœuf haché',dinde:'dinde',porc:'porc',poischiches:'pois chiches',patatedouce:'patate douce',thon:'thon',surimi:'surimi',maqnat:'maquereaux',maquereaux:'maquereaux',filetpoulet:'poulet',saucisse:'saucisse fumée',knacks:'knacks',lardons:'lardons',jambon:'jambon',hrougesbt:'haricots rouges',lentilles:'lentilles',lentillesbt:'lentilles',poisducap:'pois du Cap',grains:'haricots rouges',flageolets:'flageolets',
  brie:'brie',emmental:'emmental',chevre:'chèvre',fromageblanc:'fromage blanc',yaourt:'yaourt',creme:'crème',laitcoco:'lait de coco',courgette:'courgette',aubergine:'aubergine',chouchou:'chouchou',brocolis:'brocolis',choufleur:'chou-fleur',julienne:'julienne de légumes',hverts:'haricots verts',
  tomate:'tomates',tomcerise:'tomates cerises',chairtomate:'chair de tomate',tomatespel:'tomates pelées',riz:'riz',oignonvert:'cive',persil:'persil',pomme:'pomme',orange:'orange',carotte:'carotte',pdt:'pommes de terre',oeufs:'œufs',spaghetti:'spaghetti'};
 const CNOTE={poisducap:'pois du Cap secs : fais-les tremper la veille, puis cuis-les 1 h (30 min en cocotte-minute) avant de suivre la recette',grains:'haricots secs : trempage la veille, 10 min à gros bouillons puis 1 h de cuisson avant de suivre la recette',hrougesbt:'les haricots en boîte sont déjà cuits : rince-les et ajoute-les juste pour les réchauffer',flageolets:'les flageolets en boîte sont déjà cuits : rince-les et ajoute-les juste pour les réchauffer'};
-const MEAT=new Set(['ailes','filetpoulet','jambon','lardons','saucisse','knacks','chipo']),FISH=new Set(['thon','maquereaux','maqnat','surimi','colin','morue','brandade']);
+const MEAT=new Set(['ailes','filetpoulet','jambon','lardons','saucisse','knacks','chipo','cuisses','hache','dinde','porc']),FISH=new Set(['thon','maquereaux','maqnat','surimi','colin','morue','brandade']);
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const GN={thon:'m',surimi:'m',maqnat:'p',maquereaux:'p',filetpoulet:'m',saucisse:'f',knacks:'p',lardons:'p',jambon:'m',hrougesbt:'p',lentilles:'p',lentillesbt:'p',poisducap:'p',grains:'p',flageolets:'p',brie:'m',emmental:'m',chevre:'m',fromageblanc:'m',yaourt:'m',creme:'f',laitcoco:'m',courgette:'f',aubergine:'f',chouchou:'m',brocolis:'p',choufleur:'m',julienne:'f',hverts:'p',tomate:'p',tomcerise:'p',chairtomate:'f',tomatespel:'p',riz:'m',oignonvert:'f',persil:'m',pomme:'f',orange:'f',carotte:'f',pdt:'p',oeufs:'p',spaghetti:'p'};
+const GN={cuisses:'p',hache:'m',dinde:'f',porc:'m',poischiches:'p',patatedouce:'f',ailes:'p',thon:'m',surimi:'m',maqnat:'p',maquereaux:'p',filetpoulet:'m',saucisse:'f',knacks:'p',lardons:'p',jambon:'m',hrougesbt:'p',lentilles:'p',lentillesbt:'p',poisducap:'p',grains:'p',flageolets:'p',brie:'m',emmental:'m',chevre:'m',fromageblanc:'m',yaourt:'m',creme:'f',laitcoco:'m',courgette:'f',aubergine:'f',chouchou:'m',brocolis:'p',choufleur:'m',julienne:'f',hverts:'p',tomate:'p',tomcerise:'p',chairtomate:'f',tomatespel:'p',riz:'m',oignonvert:'f',persil:'m',pomme:'f',orange:'f',carotte:'f',pdt:'p',oeufs:'p',spaghetti:'p'};
 function art(a,g,to){const v=/^[aeiouyhéèœ]/i.test(to);const A=(a||'').toLowerCase().trim();
  const T={p:{les:'les ',le:'les ',la:'les ',"l'":'les ',des:'des ',du:'des ','de la':'des ',aux:'aux ',au:'aux ',"à la":'aux ',"d'":'de ',de:'de '},
   m:{les:v?"l'":'le ',le:v?"l'":'le ',la:v?"l'":'le ',"l'":v?"l'":'le ',des:v?"de l'":'du ',du:v?"de l'":'du ','de la':v?"de l'":'du ',aux:v?"à l'":'au ',au:v?"à l'":'au ',"à la":v?"à l'":'au ',"d'":v?"d'":'de ',de:v?"d'":'de '},
@@ -1265,12 +1452,22 @@ function makeVariant(r,b){
  if(epice){pl=pl.filter(x=>x!=='massale'&&x!=='paprika');st=st.map(x=>dropText(x,null,['une pointe de massalé','1 c. à c. de paprika','massalé','paprika']));g=g.replace('e','');notes.push('version douce, sans piment')}
  if(!notes.length)return null;
  const ids=ing.map(x=>x[0]);const hasM=ids.some(i=>MEAT.has(i)),hasF=ids.some(i=>FISH.has(i));
- g=g.replace(/[vp]/g,'')+(hasF?'p':'')+(!hasM&&!hasF?'v':'');
+ g=g.replace(/[vpm]/g,'')+(hasF?'p':'')+(hasM?'m':'')+(!hasM&&!hasF?'v':'');
  const v={id:r.id+'~'+notes.join('|').replace(/[^a-z]/gi,'').slice(0,40),n:n.charAt(0).toUpperCase()+n.slice(1),k:r.k,g,t:r.t+tAdd,ta:r.ta?r.ta+(tAdd?15:0):undefined,ing,pl,st,note:'Version adaptée à tes goûts : '+notes.join(', ')+'.'+(cooks.length?' Astuce : '+cooks.join(' ; ')+'.':''),adapt:notes.join(', '),base:r.id};
  if(isBannedBase(v,b))return null;return v}
 function rebuild(S){S._ban=null;const b=prepBan(S);const out=[];
  BASE.forEach(r=>{if(!isBannedBase(r,b)){out.push(r);return}const v=makeVariant(r,b);if(v)out.push(v)});
  REC=out;RI=Object.fromEntries([...BASE,...out].map(r=>[r.id,r]));return out}
+
+// Assiettes complètes : on ajoute des œufs mollets aux plats trop légers en protéines
+function boostRec(r){const tgt=r.k==='plat'?30:22,p=protPortion(r);if(p>=tgt-2)return r;
+ const per=r.k==='plat'?2:1,n=Math.min(r.k==='plat'?4:2,Math.ceil((tgt-p)*per/7));if(n<1)return r;
+ const has=r.ing.some(([i])=>i==='oeufs');const ing=has?r.ing.map(([i,q])=>i==='oeufs'?[i,q+n]:[i,q]):[...r.ing,['oeufs',n]];
+ const st=[...r.st,`Pour une assiette complète et bien protéinée : fais cuire ${n} œuf${n>1?'s':''} ${has?'de plus ':''}7 min dans l'eau bouillante (jaune coulant), écale-les et sers-les avec le plat${per>1?' (moitié ce soir, moitié demain)':''}.`];
+ return Object.assign({},r,{ing,st,n:has?r.n:r.n+' + œufs mollets',boost:true})}
+{const _rb=rebuild;rebuild=function(S){const out=_rb(S);const b=S._ban||prepBan(S);if(b.ids.has('oeufs')||b.ids.has('oeufs6'))return out;
+ const res=out.map(boostRec);REC=res;RI=Object.fromEntries([...BASE,...res].map(r=>[r.id,r]));return res}}
+LIM.oeufs=3;
 
 const PHOTO={"taboule":["b/ba/Flickr_-_cyclonebill_-_Tabbouleh.jpg",3264,"cyclonebill","CC BY-SA 2.0"],"salade-lentilles":["9/9f/Lentil_salad_%2829308018298%29.jpg",4752,"Joey Doll","CC BY 2.0"],"bol-thon":["c/c8/Salmon_%26_Tuna_Poke_Bowl_%28M%29_with_Spicy_Mayo_sauce_-_Kitokito_2025-04-25.jpg",8160,"Andy Li","CC0"],"wraps":["f/f9/Bean_and_cheese_burrito.jpg",1024,"Joe Hall from Oakland, USA","CC BY 2.0"],"chili":["2/29/Chili_con_carne_%284431800858%29.jpg",4288,"cyclonebill from Copenhagen, Denmark","CC BY-SA 2.0"],"dal-coco":["f/f0/Dal_Tadka-Delhi.jpg",6000,"AugustineKajur","CC BY-SA 4.0"],"carri-poulet":["2/2e/Friday_dinner_-_Curry_chicken_with_bell_peppers_and_rice_-_02.jpg",3884,"Infrogmation of New Orleans","CC BY-SA 4.0"],"poulet-citron":["9/92/Roasted_potatoes_chicken.jpg",4096,"P1898","CC BY 4.0"],"nouilles-sautees":["d/d5/Dragon_Chicken_Noodles_with_Half-Boiled_Egg.jpg",1200,"Sannidhishetty","CC BY-SA 4.0"],"salade-pates":["d/d2/Tuna_pasta_salad.jpg",1200,"FotoosVanRobin from Netherlands","CC BY-SA 2.0"],"gratin-epinards":["3/3f/Macaronigratin.jpg",1440,"Kuha455405","CC BY-SA 3.0"],"ratatouille":["2/27/Ratatouille.jpg",1427,"Marcus Guimarães","CC BY 2.0"],"gaspacho":["b/bc/Gazpacho_andaluz.jpg",3072,"Juan Emilio Prades Bel","CC BY-SA 4.0"],"shakshuka":["1/18/Shakshuka_by_Calliopejen1.jpg",3984,"Calliopejen1","CC BY-SA 3.0"],"salade-riz":["4/4d/Rice_salad_%283513765313%29.jpg",2272,"Karen and Brad Emerson","CC BY 2.0"],"grains-riz":["6/6b/Red_Beans_and_Rice.jpg",1280,"Arnold Gatilao from Fremont, CA, USA","CC BY 2.0"],"carri-poisducap":["b/b0/Rice_and_beans_stew_in_bowl.jpg",1848,"daSupremo","CC BY-SA 4.0"],"soupe-lentilles":["6/65/Mercimek_%C3%A7orbasi.jpg",2560,"E4024","CC BY-SA 4.0"],"poelee-pdt":["9/98/Poached_eggs_and_Fried_potatoes-Food_in_Annapurana_Base_Camp_Trek-3326.jpg",5638,"Bijay Chaurasia","CC BY-SA 4.0"],"gratin-chouchou":["c/c3/Potato_gratin_%287620845914%29.jpg",4928,"pelican from Tokyo, Japan","CC BY-SA 2.0"],"omelette-courgette":["4/49/Flickr_-_cyclonebill_-_Omelet_med_squash%2C_for%C3%A5rsl%C3%B8g%2C_guler%C3%B8dder_og_gedeost.jpg",4288,"cyclonebill","CC BY-SA 2.0"],"oeufs-haricots":["a/a1/Bratkartoffeln_mit_R%C3%BChrei_und_Bohnen.jpg",2592,"","CC BY-SA 3.0"],"colin-puree":["b/b8/Fish_Fingers_-_RYBKA_2024-01-25.jpg",4032,"Andy Li","CC0"],"riz-surimi":["d/d5/Rissalat_med_asparges%2C_r%C3%B8get_laks%2C_r%C3%B8d_peber%2C_majs%2C_for%C3%A5rsl%C3%B8g%2C_sukker%C3%A6rter_og_chipotle_%284500826958%29.jpg",4288,"cyclonebill from Copenhagen, Denmark","CC BY-SA 2.0"],"galettes-legumes":["8/85/Bakwan_%28gorengan%29.jpg",2048,"Ezagren (bicara / talk)","Attribution"],"tartines-fb":["8/81/Bruschetta_at_The_Bar_at_MacArthur_Place_-_Sarah_Stierch.jpg",4032,"Missvain","CC BY 4.0"],"soupe-legumes":["0/08/Vegetable_Soup_%284421671649%29.jpg",2816,"Katrin Gilger","CC BY-SA 2.0"],"salade-pdt-maq":["b/b5/Salad_Nicoise_-_Flickr_-_WordRidden.jpg",2848,"WordRidden","CC BY 2.0"],"nicoise":["f/f1/Salade_ni%C3%A7oise_%287545098258%29.jpg",4288,"cyclonebill from Copenhagen, Denmark","CC BY-SA 2.0"],"salade-flageolets":["a/aa/White_bean_mediterranean_salad.jpg",3264,"gran","CC BY 3.0"],"semoule-orientale":["e/eb/Tomato_%26_Couscous_Salad_-_The_Canopy_2025-08-03.jpg",8160,"Andy Li","CC0"],"salade-chou-nouilles":["b/b9/Crunchy_Noodle_Salad_%2830893637167%29.jpg",2377,"MBC Foods from Australia","CC BY 2.0"],"poke-surimi":["1/12/Philadelphia_Poke_Bowl_-_Happy_Maki_2026-09-08.jpg",8160,"Andy Li","CC0"],"buddha-choufleur":["5/55/Healthy_Vegan_Buddha_Bowl_-_49859044753.jpg",5456,"FitTasteTic","CC BY-SA 2.0"],"salade-penne-poulet":["c/cd/Pasta_salad_with_cherry_tomatoes.jpg",1600,"jeffreyw","CC BY 2.0"],"riz-ananas-poulet":["5/54/Christina%27s_Thai-style_Pineapple_Fried_Rice_%28816520906%29.jpg",2048,"Alpha from Melbourne, Australia","CC BY-SA 2.0"],"salade-cesar":["1/11/Chicken_Caesar_salad_-_Auckland%2C_New_Zealand.jpg",2063,"Daderot","CC0"],"salade-russe":["f/fc/Olivier_Russian_salad_made_to_the_Hermitage_restaurant_recipe.jpg",2352,"HOBOPOCC","CC BY-SA 3.0"],"achards":["f/f6/Pan_Pacific_Salad_with_glorious_farm_greens%2C_shaved_pickled_vegetables%2C_marinated_campari_tomatoes%2C_and_ice_wine_vinaigrette.jpg",3020,"ppacificvancouver","CC BY 2.0"],"spaghetti-lentilles":["1/15/Spaghetti_bolognese_-_Enzo%27s_2026-04-21.jpg",8160,"Andy Li","CC0"],"curry-poulet-coco":["5/57/Asian_Chicken_Curry_%284652719000%29.jpg",2816,"Katrin Gilger","CC BY-SA 2.0"],"poulet-ananas":["a/a8/DFC_0882_A_colorful_plate_of_sweet_and_sour_chicken_with_bell_peppers_pineapple_chunks_and_scallions_served_in_a_white_oval_dish.jpg",5568,"PattayaPatrol","CC BY-SA 4.0"],"riz-cantonais-jambon":["9/9b/Fried_rice_in_home.jpg",4000,"Peachyeung316","CC BY-SA 4.0"],"pates-lardons-champi":["9/90/Bacon%2C_cabbage%2C_green_onion%2C_shimeji_mushroom_cream_pasta_%2825657963980%29.jpg",4000,"pelican from Tokyo, Japan","CC BY-SA 2.0"],"quiche":["5/5f/Quiche_Me_%288104774395%29.jpg",2592,"Michele Frazier from USA","CC BY 2.0"],"tarte-tomate":["b/b9/Tarte_%C3%A0_la_tomate_avec_les_tomates_du_jardin_%28ao%C3%BBt_2020%29.jpg",2956,"Benoît Prieur","CC0"],"pizza-jambon":["2/2a/Pizza_capricciosa.jpg",4320,"Phil Whitehouse from London, United Ki…","CC BY 2.0"],"pizza-legumes":["7/7e/Vegetarian_Pizza.jpg",4216,"Petar Milošević","CC BY-SA 4.0"],"fajitas":["c/cf/Chicken_fajitas.jpg",1600,"jeffreyw","CC BY 2.0"],"couscous-poulet":["4/4a/Moroccan_couscous_with_chicken_chickpeas_and_vegetables_in_a_large_dish.jpg",2835,"الحمازي","CC BY-SA 4.0"],"tajine-legumes":["e/ea/Vegetable_Tagine.jpg",3201,"Turajski","CC BY-SA 4.0"],"soupe-thai":["f/f5/Laksa_Thailand.JPG",2848,"Sakurai Midori","CC BY 2.5"],"minestrone":["3/32/Minestrone_soup.jpg",2816,"Katrin Morenz from Aachen, Deutschland","CC BY-SA 2.0"],"veloute-brocolis":["6/68/Cream_of_broccoli_soup.jpg",2048,"Alpha from Melbourne, Australia","CC BY-SA 2.0"],"veloute-choufleur":["9/94/Vegan_Cream_of_Cauliflower_Soup_%288383040989%29.jpg",2048,"Lablascovegmenu from London","CC BY 2.0"],"rougail-morue":["b/b5/Rougail_morue.JPG",3435,"Chaoborus","CC BY-SA 4.0"],"brandade":["3/35/Plate_of_rustic_brandade_%287326417970%29.jpg",4928,"Scott Dexter from Brooklyn, US","CC BY-SA 2.0"],"saucisse-lentilles":["c/c0/Salchich%C3%B3n_sausage_with_mustard_and_antipasto%2C_on_a_bed_of_lentils_cooked_with_goose_fat_-_Massachusetts.jpg",2939,"Daderot","CC0"],"rougail-saucisse":["c/cb/Rougail_Saucisse_04-07-07.jpg",2592,"flo77220","CC BY-SA 3.0"],"knacks-pdt":["a/a4/Grilled_meat_and_sausages_served_with_roasted_potatoes_and_bread_on_a_table.jpg",6048,"Shixart1985","CC BY 2.0"],"gratin-choufleur":["d/d8/Cauliflower-cheese.jpg",3456,"Andy / Andrew Fogg from near Cambridge…","CC BY 2.0"],"penne-brocolis":["e/e5/BroccoliPasta.jpg",3000,"AnticoMu90","CC BY-SA 4.0"],"risotto-champi":["b/b6/Mushroom_Risotto_%284789415965%29.jpg",2816,"Katrin Gilger","CC BY-SA 2.0"],"pates-epinards-chevre":["7/7b/Creamy_spinach_pasta_%284463852122%29.jpg",2000,"Karen and Brad Emerson","CC BY 2.0"],"tortilla-espagnole":["6/6d/Tortilla_espa%C3%B1ola_con_patatas_y_cebolla.jpg",5184,"Juan Emilio Prades Bel","CC BY 4.0"],"curry-legumes":["c/c8/Aloo_gobi.jpg",1024,"","CC BY-SA 2.0"],"chopsuey-poulet":["8/80/Chicken_and_almonds_stir_fry.jpg",3456,"","Copyrighted free use"],"nouilles-huitre":["c/c8/Noodle_stir_fry_with_chicken%2C_shrimp%2C_and_broccoli_%2818471621051%29.jpg",4928,"jeffreyw","CC BY 2.0"],"dal-epinards":["d/d5/Dal_Palak.jpg",9248,"Vis M","CC BY-SA 4.0"],"flageolets-saucisse":["c/cf/Homemade_Argentine_red_bean_and_smoked_sausage_stew_served_with_rice.jpg",4000,"Horacio Cambeiro","CC BY-SA 3.0"],"poulet-moutarde":["f/fd/Poulet_Gaston_G%C3%A9rard_00.JPG",2048,"Arnaud 25","CC BY-SA 4.0"],"colin-brocolis":["8/8e/Rice%2C_beans_and_Salmon_Fish.jpg",4160,"BlessNathan","CC BY-SA 4.0"],"galettes-lentilles":["6/60/Vegan_patties_with_potatoes_and_salad.jpg",1024,"https://www.flickr.com/photos/rusvapla…","CC BY 2.0"],"boulettes-thon":["7/7c/Spaghetti_and_meatballs_1.jpg",1600,"jeffreyw","CC BY 2.0"],"bami-goreng":["f/f9/Mie_goreng.jpg",3946,"مانفی","CC BY-SA 4.0"],"mafe":["e/e8/African_Chicken_Peanut_Stew_%2837673757141%29.jpg",5184,"A Healthier Michigan from Detroit, Uni…","CC BY-SA 2.0"],"chili-rapide":["f/fd/Rajma%2C_kidney_beans%2C_served_with_chawal%2C_rice.jpg",3072,"rovingI","CC BY 2.0"],"riz-sauté-legumes":["c/c3/Pork_%26_Vegetable_Fried_Rice%2C_Nov_2024.jpg",3877,"Ralff Nestor Nacor","CC BY-SA 4.0"],"poulet-paprika":["f/fc/Hungarian_Chicken_Paprikash_Csirke_Paprik%C3%A1s.jpg",896,"Paprikapete4467","CC BY-SA 4.0"],"oeufs-curry":["d/de/Egg_curry_pic.jpg",2056,"Ekabhishek","CC BY-SA 4.0"],"feuillete-epinards":["3/37/Spanakopita.jpg",2048,"Alpha","CC BY-SA 2.0"],"salade-lentilles-boite":["7/71/Healthy_Lentil_Salad_%28Unsplash%29.jpg",5184,"James Sutton jamessutton_photography","CC0"],"wraps-poulet":["f/f8/Smoked_chicken_and_avocado_wrap.jpg",2560,"Takeaway","CC BY-SA 3.0"],"rougail-chou":["2/25/Sauteed_cabbage.jpg",4160,"MaxixKatana","CC BY-SA 4.0"],"pdt-saucisse-four":["c/c8/%D0%9C%D0%B5%D1%88%D0%B0%D0%BD%D0%B8_%D0%BA%D0%BE%D0%BB%D0%B1%D0%B0%D1%81%D0%B8_%D1%81%D0%BE_%D0%BF%D0%B5%D1%87%D0%B5%D0%BD_%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D1%80.jpg",2048,"Тиверополник","CC BY-SA 4.0"],"croque":["6/66/Croque_Monsieur_and_salad_at_Paris_Bakery.jpg",3407,"Ruth Hartnup","CC BY 2.0"],"toast-avocat":["b/bd/Avocado_toast_with_eggs_%2828508171495%29.jpg",5184,"Luca Nebuloni from Milan, Italy","CC BY 2.0"],"oeufs-cocotte":["2/24/Oeuf_cocotte.jpg",1230,"Jpbrigand2","CC BY-SA 4.0"],"lentilles-thon":["4/47/Mediterranean_Lentil_Salad_1_%2828905407141%29.jpg",800,"Sharon Chen from Austin, United States","CC BY 2.0"],"bouillon-nouilles":["3/3b/Wonton_egg_noodle_soup.jpg",3893,"T.Tseng","CC BY 2.0"],"rosti":["7/73/R%C3%B6stibraten_with_eggs_and_green_sauce.jpg",4608,"FakirNL","CC BY-SA 4.0"],"spaghetti-ail":["3/3e/Spaghetti_aglio_e_olio_KB.jpg",2714,"Bairuilong","CC BY-SA 4.0"],"quesadilla":["7/74/Quesadilla_plate%2C_New_Orleans_November_2016.jpg",5472,"pelican from Tokyo, Japan","CC BY-SA 2.0"],"chevre-chaud":["e/ea/Salade_de_ch%C3%A8vre_chaud_002.jpg",2048,"Arnaud 25","CC BY-SA 4.0"],"assiette-fraiche":["d/dd/Composed_salad_with_rice_seafood_boiled_egg_and_vegetables_on_a_black_plate.jpg",3000,"الحمازي","CC BY-SA 4.0"],"knacks-puree":["1/17/Sausage_and_mash_with_onion_gravy.jpg",800,"Mike_fleming from London, England","CC BY 2.0"],"yaourt-bowl":["c/cf/Tzatziki_meze_or_appetizer%2C_also_used_as_a_sauce.jpg",4672,"Nikodem Nijaki","CC BY-SA 3.0"],"brandade-express":["0/06/Vin_des_Allobroges_et_gratin_de_poisson.jpg",2560,"Smabs Sputzer","CC BY 2.0"],"soupe-tomate":["b/b5/Tomato_soup.jpg",2560,"","CC BY-SA 2.0"],"biryani":["b/b5/Chicken_biryani_02-06-2015_%28India%29.jpg",1200,"Shivani shipra","CC BY-SA 4.0"],"tikka":["8/86/Chicken_Tikka_Masala_on_White_Plate_with_Spoon.jpg",2060,"Lance Vanlewen","CC BY-SA 4.0"],"pad-thai":["3/39/Phat_Thai_kung_Chang_Khien_street_stall.jpg",2500,"Takeaway","CC BY-SA 3.0"],"bobun":["5/59/Bun_Bo_Nam_Bo.jpg",3648,"fabulousfabs","CC BY 2.0"],"falafels":["c/c8/Falafel_1.JPG",2816,"Miansari66","CC0"],"moussaka":["d/d7/Mousakas.jpg",2048,"Fotograf: Dieter Mueller (dino1948) Ka…","CC BY-SA 3.0"],"lasagnes-courgette":["e/e3/Child_Care_Recipes_%28Team_Nutiriton%29_%2820212203-FNS-UNC-8847%29.jpg",8100,"USDAgov","Public domain"],"gnocchis":["b/ba/Gnocchi_alla_sorrentina.jpg",1920,"Davide Zambelli","CC BY 3.0"],"pizza-maison":["6/63/Argentine_calabresa_pizza_with_eggs%2C_olives_and_cheese.jpg",2920,"Horacio Cambeiro","CC BY-SA 3.0"],"dal-naans":["c/c4/Dal_Makhani_along_with_Naan.jpg",4000,"Barry Pousman from New York, NY","CC BY 2.0"],"empanadas":["6/63/Empanadas_argentinas_al_horno.jpg",4032,"Horacio Cambeiro","CC BY-SA 4.0"],"satay":["0/09/Chicken_satay_sticks.jpg",3264,"Rashmiwalia85","CC BY-SA 4.0"],"dauphinois":["2/2a/Gratin_dauphinois.jpg",4834,"Ludovic Péron","CC BY-SA 3.0"],"souffle":["6/6b/French_Cheese_Souffle_%284522555015%29.jpg",2816,"Katrin Gilger","CC BY-SA 2.0"],"ramen":["3/3b/Shio_Ramen%2C_Kodawari_Ramen%2C_Paris_001.jpg",5472,"Guilhem Vellut from Paris, France","CC BY 2.0"],"pakoras":["8/88/Pakora_%286005558506%29.jpg",3008,"Upendra Kanda","CC BY 2.0"],"courgettes-farcies":["d/d0/Kabak_%C3%A7i%C3%A7e%C4%9Fi_dolma.jpg",2560,"E4024","CC BY-SA 4.0"],"poivrons-farcis":["f/f4/Stuffed_peppers_%2815441051855%29.jpg",4928,"jeffreyw","CC BY 2.0"],"chou-farci":["4/43/Postna_sarma_%28vegetarian_sarma%2C_Cuisine_of_Serbia%29.jpg",5232,"Petar Milošević","CC BY-SA 4.0"],"tatin-tomates":["8/84/Vegan_Heirloom_Tomato_Tart_%283936348708%29.jpg",3456,"Vegan Feast Catering","CC BY 2.0"],"samoussas":["e/ec/Samosa_AMU%27s_canteen.jpg",3024,"Ning Gusti","CC BY-SA 4.0"],"tajine-poulet":["8/8a/Moroccan_food-Chicken_tagine_with_preserved_lemons_and_olives-01.jpg",3264,"Foodista","CC BY 2.0"],"colombo":["1/1f/Chilli_Coconut_Chicken_curry_1.jpg",884,"Sharbani Sengupta","CC BY-SA 4.0"]};
 function phOf(id){return PHOTO[String(id).split('~')[0]]}
@@ -1337,7 +1534,8 @@ $('#addf').addEventListener('submit',e=>{e.preventDefault();const v=$('#iFood').
  if(!S.dislikeTxt.includes(v.toLowerCase()))S.dislikeTxt.push(v.toLowerCase());$('#iFood').value='';drawGouts();save();toast(m.length+' produit'+(m.length>1?'s':'')+' exclu'+(m.length>1?'s':''))});
 function drawBudget(){$('#bVal').textContent=S.budget;$('#pVal').textContent=S.persons;$('#iPdj').checked=!!S.pdj;$('#iRes').checked=S.restes!==false;
  $('#bPre').innerHTML=[15,20,25,30,40].map(v=>`<button class="chip" data-pre="${v}" aria-pressed="${S.budget===v}">${v} €</button>`).join('');}
-function drawEnv(){$('#cloud').innerHTML=ENVIES.map(e=>`<button class="blob" style="--c:${e.col}" data-env="${e.id}" aria-pressed="${S.envies.includes(e.id)}"><span>${e.n}</span></button>`).join('');
+function drawEnv(){const bl=g=>ENVIES.filter(e=>e.grp===g).map(e=>`<button class="blob" style="--c:${e.col}" data-env="${e.id}" aria-pressed="${S.envies.includes(e.id)}"><span>${e.n}</span></button>`).join('');
+ $('#cloud').innerHTML=`<h3 class="eh">dans l'assiette</h3><p class="es">Rien de coché : un peu de tout, avec de la viande souvent.</p><div class="cl">${bl('prot')}</div><h3 class="eh">l'ambiance</h3><p class="es">Rien de coché : je varie.</p><div class="cl">${bl('style')}</div>`;
  const p=ENVIES.filter(e=>S.envies.includes(e.id)).map(e=>e.n);$('#nrec').textContent=REC.length;$('#picked').textContent=p.length?'Ta semaine sera plutôt : '+p.join(', ')+'.':'Aucune envie choisie : je varie tout.'}
 /* ---------- app ---------- */
 let B;
@@ -1352,7 +1550,7 @@ function drawHero(){const B0=S.budget,n=14;const cols=(S.envies.length?S.envies.
 function drawWeek(){$('#wkNote').innerHTML=S.restes===false?'14 plats différents,<br>cuisinés pour 1':'le soir tu cuisines pour 2,<br>le lendemain midi : les restes';$('#week').innerHTML=slots(S.week).map((d,i)=>`<article class="dc grain" style="background:${CARDS[i]}"><div class="dh"><span class="dn">${DAYS[i]}</span><span class="mono">${({r:'jour rapide · 20 min',n:'jusqu\'à 45 min',l:'j\'ai le temps'})[(S.temps||[])[i]||'n']}</span></div>
  ${d.map((m,j)=>{const r=RI[m.r];return `<div class="ml"><div class="lab"><span class="mono">${j?'soir':'midi'} · ${r.adapt?'adaptée · ':''}${r.g.includes('x')?'original · ':''}${m.cook?(r.k==='plat'?(S.restes===false?'cuisiné':'cuisiné pour 2'):'express'):'restes d\'hier'}</span>${dots(r)}</div>
  <button class="lk" data-rec="${r.id}">${phImg(r.id,330,'th')}<span>${esc(r.n)}</span></button><span class="pr">${eur(rcost(r.id)*S.persons)}</span>
- <div class="meta"><span>${m.cook?r.t+' min':'à réchauffer ou à emporter'}</span>${m.cook?`<button class="chg" data-swap="${r.id}">changer</button>`:''}</div></div>`}).join('')}</article>`).join('');
+ <div class="meta"><span>${m.cook?r.t+' min':'à réchauffer ou à emporter'}</span><span class="pt">${Math.round(protPortion(r))} g prot.</span>${m.cook?`<button class="chg" data-swap="${r.id}">changer</button>`:''}</div></div>`}).join('')}</article>`).join('');
  $('#pdjBox').hidden=!S.pdj;$('#wRes').checked=S.restes!==false;$('#wPdj').checked=!!S.pdj;
  $('#wResS').textContent=S.restes===false?'désactivé : 14 plats différents, cuisinés au fil des repas':'activé : tu cuisines pour 2 le soir, le midi c\'est prêt';
  $('#wPdjS').textContent=S.pdj?'activé : avoine et banane chaque matin, dans la liste':'désactivé : seulement midi et soir'}
@@ -1377,7 +1575,7 @@ function drawList(){$('#shopName').textContent=storeLabel();{const sh=Math.round
  ${cmpHTML()}
  <div class="btns"><button class="pill" id="bCopy">copier la liste</button><button class="pill ghost" id="bUnck">tout décocher</button></div>`}
 function recCard(id){const r=RI[id],p=S.persons,por=Math.round((r.k==='plat'?2:1)*fac(id,S)*p),wm=S.week?whenMap(S.week):{};const cols=r.g.split('').map(t=>EI[t]?.col).filter(Boolean);
- return `<article class="rc">${phImg(id,960,'rph')}<div class="rh grain" style="background:${grad(cols.length?cols:['#f0702a'],'#efe9dd')}"><div class="rmeta">${wm[id]?`<span>${esc(wm[id].join(' + '))}</span>`:''}<span>${r.t} min</span><span>${por} portion${por>1?'s':''}</span><span>${eur(rcost(id))} / portion</span></div><h3>${esc(r.n)}</h3></div>
+ return `<article class="rc">${phImg(id,960,'rph')}<div class="rh grain" style="background:${grad(cols.length?cols:['#f0702a'],'#efe9dd')}"><div class="rmeta">${wm[id]?`<span>${esc(wm[id].join(' + '))}</span>`:''}<span>${r.t} min</span><span>${por} portion${por>1?'s':''}</span><span>${Math.round(protPortion(r))} g protéines / portion</span><span>${eur(rcost(id))} / portion</span></div><h3>${esc(r.n)}</h3></div>
  <div class="rb">${phCredit(id)}${r.note?`<p class="anote">${esc(r.note)}</p>`:''}<div class="rmeta" style="margin-bottom:4px">${ENVIES.filter(e=>r.g.includes(e.id)).map(e=>`<span style="background:color-mix(in srgb,${e.col} 30%,transparent)">${e.n}</span>`).join('')}</div>
  <h4>ingrédients</h4><ul>${scaled(id,S).map(([i,n])=>`<li>${esc(fq(i,n))}</li>`).join('')}<li class="sm">placard : ${r.pl.map(x=>esc(CI[x].c)).join(', ')}</li></ul>
  <h4>préparation</h4><ol>${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></article>`}
@@ -1463,6 +1661,17 @@ document.addEventListener('change',e=>{const t=e.target;
  else if(t.dataset.bs){const s=new Set(S.missing);t.checked?s.delete(t.dataset.bs):s.add(t.dataset.bs);S.missing=[...s];render()}
  else if(t.dataset.pr){const PB=(S.pricesBy[S.store]=S.pricesBy[S.store]||{});const v=parseFloat(String(t.value).replace(',','.'));delete PB[t.dataset.pr];if(v>=0&&Math.abs(v-price(t.dataset.pr,S))>0.001)PB[t.dataset.pr]=v;full()}});
 full();
+
+/* ---------- glisser entre les pages de réglage ---------- */
+(()=>{const ORD=['lieu','budget','temps','envies','gouts'],NEXT={lieu:'toBudget',budget:'toTemps',temps:'toEnv',envies:'toGouts'},BACK={budget:'bkB',temps:'bkT',envies:'bkE',gouts:'bkG'};
+ let x0=null,y0=0,t0=0;
+ const anim=d=>{const el=document.getElementById('sc-'+S.screen);if(!el)return;el.classList.remove('in-r','in-l');void el.offsetWidth;el.classList.add(d>0?'in-r':'in-l')};
+ document.addEventListener('touchstart',e=>{if(!ORD.includes(S.screen)||e.touches.length!==1||e.target.closest('input,textarea,select')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4||Date.now()-t0>900)return;
+  const id=dx<0?NEXT[S.screen]:BACK[S.screen];if(!id)return;const b=document.getElementById(id);if(!b)return;b.click()},{passive:true});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(Object.values(NEXT).includes(b.id))requestAnimationFrame(()=>anim(1));else if(Object.values(BACK).includes(b.id))requestAnimationFrame(()=>anim(-1))});
+})();
 
 }
 </script>
