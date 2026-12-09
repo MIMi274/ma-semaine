@@ -63,7 +63,7 @@ button,input{font:inherit;color:inherit}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;border-bottom:1.5px solid var(--line)}
 .opt b{font-size:17px}.opt .small{display:block;color:var(--mut);font-size:14px;font-weight:500}
 .stp{display:flex;align-items:center;gap:10px}.stp .rnd{width:44px;height:44px;font-size:22px}.stp output{min-width:1.4em;text-align:center;font-weight:800;font-size:22px}
-.sw{position:relative;width:56px;height:32px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.sw span{position:absolute;inset:0;pointer-events:none;border-radius:20px;background:var(--line);transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:var(--ink)}.sw input:checked+span::after{transform:translateX(24px)}.sw input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.sw{position:relative;width:56px;height:32px;flex:none}.sw input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2;-webkit-appearance:none;appearance:none}.sw span{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;border-radius:20px;background:var(--line);transition:background .2s}.sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:var(--ink)}.sw input:checked+span::after{transform:translateX(24px)}.sw input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .go{margin-top:26px;width:100%}
 </style>
 <style>
@@ -129,8 +129,8 @@ button,input{font:inherit;color:inherit}
  <div class="chips" id="bPre"></div>
  <div class="opts">
   <div class="opt"><span><b>Personnes</b><span class="small">les quantités s'adaptent</span></span><span class="stp"><button class="rnd" id="pMinus" aria-label="Une personne de moins">−</button><output id="pVal">1</output><button class="rnd" id="pPlus" aria-label="Une personne de plus">+</button></span></div>
-  <div class="opt"><label for="iRes"><b>Restes le lendemain midi</b><span class="small">le plus économique. Désactivé : 14 plats tous différents, compte plutôt 30 à 40 €</span></label><span class="sw"><input type="checkbox" id="iRes" checked><span></span></span></div>
-  <div class="opt"><label for="iPdj"><b>Petits-déjeuners</b><span class="small">flocons d'avoine et banane, environ 4 € de plus</span></label><span class="sw"><input type="checkbox" id="iPdj"><span></span></span></div>
+  <label class="opt tog" for="iRes"><span class="ol"><b>Restes le lendemain midi</b><span class="small">le plus économique. Désactivé : 14 plats tous différents, compte plutôt 30 à 40 €</span></span><span class="sw"><input type="checkbox" id="iRes" checked><span></span></span></label>
+  <label class="opt tog" for="iPdj"><span class="ol"><b>Petits-déjeuners</b><span class="small">flocons d'avoine et banane, environ 4 € de plus</span></span><span class="sw"><input type="checkbox" id="iPdj"><span></span></span></label>
  </div>
  <button class="pill go" id="toTemps">suivant</button>
 </section>
@@ -226,16 +226,20 @@ button,input{font:inherit;color:inherit}
 .ml .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;grid-column:1/-1;font-size:14px;color:#3d3a33}
 .dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(20,20,20,.25)}
 .chg{min-height:36px;padding:0 14px;border-radius:20px;border:1.5px solid #141414;background:rgba(255,255,255,.35);cursor:pointer;font-weight:600;font-size:14px;color:#141414}
+.opt.tog{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.opt.tog .ol{flex:1}.opt.tog:active .sw span{filter:brightness(.92)}
+.wk-busy{opacity:.45;transition:opacity .15s;pointer-events:none}
 .wopts{margin:0 0 18px;padding:2px 16px;border-radius:20px;background:var(--card)}
 .wopts .opt:last-child{border-bottom:0}.wopts .opt label{flex:1;cursor:pointer}
 .opt label{cursor:pointer}
+.opt:has(.sw){cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pdj{margin-top:30px;padding:14px 16px;border-radius:20px;background:var(--card);font-size:15px}
 </style>
 <div id="v-semaine">
  <div class="vh"><h2>ta semaine</h2><p id="wkNote"></p></div>
  <div class="wopts">
-  <div class="opt"><label for="wRes"><b>Restes le lendemain midi</b><span class="small" id="wResS"></span></label><span class="sw"><input type="checkbox" id="wRes" data-opt="restes"><span></span></span></div>
-  <div class="opt"><label for="wPdj"><b>Petits-déjeuners</b><span class="small" id="wPdjS"></span></label><span class="sw"><input type="checkbox" id="wPdj" data-opt="pdj"><span></span></span></div>
+  <label class="opt tog" for="wRes"><span class="ol"><b>Restes le lendemain midi</b><span class="small" id="wResS"></span></span><span class="sw"><input type="checkbox" id="wRes" data-opt="restes"><span></span></span></label>
+  <label class="opt tog" for="wPdj"><span class="ol"><b>Petits-déjeuners</b><span class="small" id="wPdjS"></span></span><span class="sw"><input type="checkbox" id="wPdj" data-opt="pdj"><span></span></span></label>
  </div>
  <div class="stack" id="week"></div>
  <div class="pdj" id="pdjBox" hidden><b>Petits-déjeuners</b> · chaque matin, 50 g de flocons d'avoine avec de l'eau ou du fromage blanc, et une banane. Déjà dans la liste. La préparation est dans l'onglet recettes.</div>
@@ -1447,11 +1451,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(t.id==='bUnck'){S.checked=[];render()}
  else if(t.id==='bClr'){S.stock={};full()}
  else if(t.id==='bRst'){S.pricesBy[S.store]={};full()}});
+document.addEventListener('click',e=>{const row=e.target.closest('.opt');if(!row)return;const inp=row.querySelector('.sw input');if(!inp||e.target===inp||e.target.closest('label'))return;inp.checked=!inp.checked;inp.dispatchEvent(new Event('change',{bubbles:true}))});
 document.addEventListener('change',e=>{const t=e.target;
- if(t.id==='iPdj'){S.pdj=t.checked;save()}
- else if(t.id==='iRes'){S.restes=t.checked;save()}
+ if(t.id==='iPdj'){S.pdj=t.checked;save();toast(S.pdj?'petits-déjeuners ajoutés':'petits-déjeuners retirés')}
+ else if(t.id==='iRes'){S.restes=t.checked;save();toast(S.restes?'restes activés : 6 plats pour 2':'restes désactivés : 14 plats différents')}
  else if(t.dataset.opt==='pdj'){S.pdj=t.checked;S.checked=[];render();toast(S.pdj?'petits-déjeuners ajoutés · '+eur(B.total):'petits-déjeuners retirés · '+eur(B.total))}
- else if(t.dataset.opt==='restes'){S.restes=t.checked;if(S.week)S.hist=[...(S.hist||[]),...S.week.plats,...S.week.exp].slice(-40);S.week=generate(S,null);S.checked=[];render();toast((S.restes?'avec restes : 6 plats pour 2':'sans restes : 14 plats différents')+' · '+eur(B.total))}
+ else if(t.dataset.opt==='restes'){S.restes=t.checked;$('#wResS').textContent=S.restes?'activé : tu cuisines pour 2 le soir, le midi c\'est prêt':'désactivé : 14 plats différents, cuisinés au fil des repas';toast('je refais ta semaine…');$('#week').classList.add('wk-busy');t.disabled=true;
+  setTimeout(()=>{if(S.week)S.hist=[...(S.hist||[]),...S.week.plats,...S.week.exp].slice(-40);S.week=generate(S,null);S.checked=[];t.disabled=false;$('#week').classList.remove('wk-busy');render();toast((S.restes?'avec restes : 6 plats pour 2':'sans restes : 14 plats différents')+' · '+eur(B.total))},60)}
  else if(t.dataset.ck){const s=new Set(S.checked);t.checked?s.add(t.dataset.ck):s.delete(t.dataset.ck);S.checked=[...s];render()}
  else if(t.dataset.st){const v=Math.max(0,parseFloat(t.value)||0);if(v)S.stock[t.dataset.st]=v;else delete S.stock[t.dataset.st];render()}
  else if(t.dataset.bs){const s=new Set(S.missing);t.checked?s.delete(t.dataset.bs):s.add(t.dataset.bs);S.missing=[...s];render()}
